@@ -1,0 +1,341 @@
+.page {
+    background: var(--warm-white);
+    min-height: 100vh;
+  }
+  
+  .hero {
+    background: var(--ink);
+    color: var(--parchment);
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 2rem 5rem;
+    text-align: center;
+  }
+  
+  .heroJp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-jp);
+    font-size: 16rem;
+    font-weight: 200;
+    color: rgba(255, 255, 255, 0.03);
+    letter-spacing: 0.2em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  
+  .heroInner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  
+  .heading {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+  }
+  
+  .subheading {
+    font-size: 0.84rem;
+    line-height: 2;
+    letter-spacing: 0.08em;
+    color: rgba(250, 243, 236, 0.7);
+    max-width: 38rem;
+    margin: 0 auto;
+  }
+  
+  .heroActions,
+  .sidebarActions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  
+  .heroActions {
+    justify-content: center;
+  }
+  
+  .primaryBtn,
+  .secondaryBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.9rem 1.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+  }
+  
+  .primaryBtn {
+    background: var(--red);
+    color: var(--parchment);
+  }
+  
+  .primaryBtn:hover {
+    opacity: 0.92;
+  }
+  
+  .secondaryBtn {
+    border: 0.5px solid var(--mist);
+    color: var(--ink);
+    background: transparent;
+  }
+  
+  .hero .secondaryBtn {
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--parchment);
+  }
+  
+  .secondaryBtn:hover {
+    background: var(--mist);
+  }
+  
+  .hero .secondaryBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  
+  .infoSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 0 0 5rem;
+  }
+  
+  .hoursCard,
+  .detailsCard {
+    padding: 4.5rem 4rem;
+    border-bottom: 0.5px solid var(--mist);
+  }
+  
+  .hoursCard {
+    background: var(--parchment);
+    border-right: 0.5px solid var(--mist);
+  }
+  
+  .detailsCard {
+    background: var(--warm-white);
+  }
+  
+  .sectionLabel {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  
+  .sectionTitle {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+  
+  .hoursList {
+    margin-top: 1rem;
+  }
+  
+  .hoursRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 0.5px solid var(--mist);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  
+  .hoursRow:last-child {
+    border-bottom: none;
+  }
+  
+  .hoursTime {
+    color: var(--stone);
+  }
+  
+  .note {
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    color: var(--stone);
+  }
+  
+  .detailBlock {
+    padding: 1rem 0;
+    border-bottom: 0.5px solid var(--mist);
+  }
+  
+  .detailBlock:last-child {
+    border-bottom: none;
+  }
+  
+  .detailHeading {
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    margin-bottom: 0.6rem;
+  }
+  
+  .detailText {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    letter-spacing: 0.05em;
+    color: var(--stone);
+  }
+  
+  .phoneLink {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  
+  .phoneLink:hover {
+    color: var(--red);
+  }
+  
+  .mapSection {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    min-height: 620px;
+  }
+  
+  .mapFrame {
+    background: var(--mist);
+    min-height: 620px;
+  }
+  
+  .iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  
+  .mapSidebar {
+    background: var(--parchment);
+    padding: 4.5rem 4rem;
+    border-left: 0.5px solid var(--mist);
+  }
+  
+  .quickList {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 2rem;
+  }
+  
+  .quickItem {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  
+  .quickNumber {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+  
+  .quickTitle {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+  
+  .quickText {
+    font-size: 0.78rem;
+    line-height: 1.85;
+    letter-spacing: 0.04em;
+    color: var(--stone);
+  }
+  
+  @media (max-width: 950px) {
+    .infoSection,
+    .mapSection {
+      grid-template-columns: 1fr;
+    }
+  
+    .hoursCard {
+      border-right: none;
+    }
+  
+    .mapSidebar {
+      border-left: none;
+      border-top: 0.5px solid var(--mist);
+    }
+  
+    .mapFrame {
+      min-height: 380px;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .hero {
+      padding: 5.5rem 1.25rem 4rem;
+    }
+  
+    .heroJp {
+      font-size: 9rem;
+    }
+  
+    .heading {
+      font-size: 2.5rem;
+    }
+  
+    .subheading {
+      font-size: 0.78rem;
+    }
+  
+    .hoursCard,
+    .detailsCard,
+    .mapSidebar {
+      padding: 3rem 1.5rem;
+    }
+  
+    .heroActions,
+    .sidebarActions {
+      flex-direction: column;
+    }
+  
+    .primaryBtn,
+    .secondaryBtn {
+      width: 100%;
+    }
+  
+    .hoursRow {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+  }

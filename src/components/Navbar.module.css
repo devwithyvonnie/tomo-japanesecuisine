@@ -1,0 +1,275 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 2rem;
+  background: var(--warm-white);
+  border-bottom: 0.5px solid var(--mist);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.logoMain {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.logoSub {
+  font-family: var(--font-jp);
+  font-size: 0.6rem;
+  color: var(--stone-light);
+  letter-spacing: 0.2em;
+}
+
+/* ── Desktop center nav ── */
+.navCenter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+}
+
+.navCenter a {
+  text-decoration: none;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.navCenter a:hover {
+  opacity: 1;
+}
+
+/* ── Desktop right side ── */
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #b83222;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.ctaBtn:hover {
+  opacity: 0.9;
+}
+
+.orderDropdown {
+  position: relative;
+}
+
+.orderMenu {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  min-width: 220px;
+  background: var(--warm-white);
+  border: 0.5px solid var(--mist);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  padding: 0.4rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  z-index: 100;
+}
+
+.orderDropdown:hover .orderMenu,
+.orderDropdown:focus-within .orderMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.orderMenuItem {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  text-decoration: none;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.orderMenuItem + .orderMenuItem {
+  border-top: 0.5px solid var(--mist);
+}
+
+.orderMenuItem:hover {
+  background: var(--mist);
+  color: var(--red);
+}
+
+/* ── Mobile toggle ── */
+.mobileToggle {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  position: relative;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--ink);
+  margin: 5px auto;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.barTopOpen {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.barMiddleOpen {
+  opacity: 0;
+}
+
+.barBottomOpen {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Mobile panel ── */
+.mobileMenu {
+  display: none;
+}
+
+.mobileLink,
+.mobileOrderToggle,
+.mobileSubLink {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .navCenter,
+  .navRight {
+    display: none;
+  }
+
+  .mobileToggle {
+    display: block;
+  }
+
+  .navbar {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .mobileMenu {
+    display: grid;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.28s ease, opacity 0.22s ease, padding-top 0.22s ease;
+    padding-top: 0;
+  }
+
+  .mobileMenuOpen {
+    max-height: 520px;
+    opacity: 1;
+    padding-top: 1rem;
+  }
+
+  .mobileLink,
+  .mobileOrderToggle {
+    padding: 0.95rem 0;
+    border-top: 0.5px solid var(--mist);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: transparent;
+    text-align: left;
+  }
+
+  .mobileReserve {
+    color: var(--red);
+  }
+
+  .mobileOrderToggle {
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-top: 0.5px solid var(--mist);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chevron {
+    transition: transform 0.2s ease;
+    font-size: 0.9rem;
+  }
+
+  .chevronOpen {
+    transform: rotate(180deg);
+  }
+
+  .mobileOrderMenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+    background: rgba(0, 0, 0, 0.02);
+  }
+
+  .mobileOrderMenuOpen {
+    max-height: 220px;
+  }
+
+  .mobileSubLink {
+    display: block;
+    padding: 0.85rem 0 0.85rem 1rem;
+    border-top: 0.5px solid var(--mist);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .mobileSubLink:hover {
+    color: var(--red);
+  }
+}

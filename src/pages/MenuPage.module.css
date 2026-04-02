@@ -1,0 +1,517 @@
+.page {
+  min-height: 100vh;
+  background: var(--warm-white);
+}
+
+/* ── Header ── */
+.header {
+  background: var(--ink);
+  text-align: center;
+  padding: 6.5rem 2rem 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.headerJp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-jp);
+  font-size: 18rem;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--parchment);
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.subheading {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--stone-light);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Info strip ── */
+.menuInfoStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-bottom: 0.5px solid var(--mist);
+  background: var(--parchment);
+}
+
+.infoCard {
+  padding: 1rem 1.25rem;
+  border-right: 0.5px solid var(--mist);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.infoCard:last-child {
+  border-right: none;
+}
+
+.infoLabel {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone-light);
+}
+
+.infoValue {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+/* ── Primary meal tabs ── */
+.mealTabsWrap {
+  background: var(--ink);
+  border-top: 0.5px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.07);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mealTabsWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.mealTabs {
+  display: flex;
+  justify-content: center;
+  min-width: max-content;
+}
+
+.mealTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 1.5rem 3rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mealTab:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mealTabActive {
+  border-bottom-color: var(--gold);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.mealTabJp {
+  font-family: var(--font-jp);
+  font-size: 0.9rem;
+  color: rgba(250, 243, 236, 0.4);
+}
+
+.mealTabLabel {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: rgba(250, 243, 236, 0.72);
+}
+
+.mealTabNote {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(250, 243, 236, 0.32);
+}
+
+.mealTab:hover .mealTabLabel,
+.mealTabActive .mealTabLabel {
+  color: var(--parchment);
+}
+
+/* ── Section tabs ── */
+.sectionTabs {
+  background: var(--parchment);
+  border-bottom: 0.5px solid var(--mist);
+  position: sticky;
+  top: 72px;
+  z-index: 10;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sectionTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sectionTabsInner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  min-width: max-content;
+}
+
+.sectionTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 1rem 1.4rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.sectionTabActive {
+  border-bottom-color: var(--red);
+  background: var(--warm-white);
+}
+
+.sectionTabJp {
+  font-family: var(--font-jp);
+  font-size: 0.76rem;
+  color: var(--stone);
+}
+
+.sectionTabLabel {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone);
+  white-space: nowrap;
+}
+
+/* ── Content ── */
+.content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 3rem 7rem;
+}
+
+.contentTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Section note (like bento miso soup) */
+.sectionNote {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 0.75rem;
+}
+
+.menuMeta {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--stone-light);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+  max-width: 420px;
+}
+
+/* ── Menu list ── */
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3.5rem;
+}
+
+/* ── Item ── */
+.item {
+  padding: 1.35rem 0;
+  border-bottom: 0.5px solid var(--mist);
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.itemName {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.featuredMark {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+/* dotted line */
+.itemDots {
+  flex: 1;
+  border-bottom: 1px dotted var(--mist);
+  margin-bottom: 2px;
+  position: relative;
+  top: 8px;
+}
+
+/* RIGHT SIDE PRICE AREA */
+.itemPriceWrap {
+  flex-shrink: 0;
+  min-width: 120px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.itemPrice {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  min-width: 120px;
+  text-align: right;
+}
+
+.sizePrices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  min-width: 120px;
+}
+
+.sizePrice {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sizeLabel {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* description */
+.itemDesc {
+  font-size: 0.84rem;
+  color: var(--stone);
+  margin-top: 0.45rem;
+  line-height: 1.75;
+}
+
+/* tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.7rem;
+}
+
+.tag {
+  font-size: 0.56rem;
+  padding: 3px 7px;
+  border: 0.5px solid var(--tag-color, var(--stone-light));
+  color: var(--tag-color, var(--stone-light));
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sectionGroup {
+  margin-bottom: 3rem;
+}
+
+.sectionGroupTitle {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 0.5px solid var(--mist);
+}
+
+/* ── Disclaimer block ── */
+.disclaimerBlock {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 0.5px solid var(--mist);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.disclaimer {
+  font-size: 0.68rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--stone-light);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .menuInfoStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCard {
+    border-right: none;
+    border-bottom: 0.5px solid var(--mist);
+    text-align: left;
+  }
+
+  .infoCard:last-child {
+    border-bottom: none;
+  }
+
+  .mealTab {
+    padding: 1.1rem 1.4rem;
+  }
+
+  .sectionTab {
+    padding: 0.9rem 1rem;
+  }
+
+  .content {
+    padding: 2.5rem 1.25rem 5rem;
+  }
+
+  .contentTop {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .legend {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .itemRow {
+    align-items: flex-start;
+  }
+
+  .itemName {
+    font-size: 1.1rem;
+  }
+
+  .itemPriceWrap {
+    min-width: 92px;
+  }
+
+  .itemPrice {
+    min-width: 92px;
+    font-size: 0.98rem;
+  }
+
+  .sizePrices {
+    min-width: 92px;
+  }
+
+  .sizePrice {
+    font-size: 0.8rem;
+  }
+}
+
+.mobileMealSelectWrap,
+.mobileSectionSelectWrap {
+  display: none;
+}
+
+.mobileSelectLabel {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone-light);
+  margin-bottom: 0.45rem;
+}
+
+.mobileSelect {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 0.5px solid var(--mist);
+  border-radius: 999px;
+  background: var(--warm-white);
+  color: var(--ink);
+  font-size: 0.95rem;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+}
+
+.mobileSelect:focus {
+  border-color: var(--gold);
+}
+
+/* mobile */
+@media (max-width: 640px) {
+  .mealTabsWrap {
+    padding: 0.9rem 1rem;
+    background: var(--ink);
+    overflow: visible;
+  }
+
+  .mealTabs {
+    display: none;
+  }
+
+  .mobileMealSelectWrap {
+    display: block;
+  }
+
+  .sectionTabs {
+    position: static;
+    top: auto;
+    padding: 0.9rem 1rem 0;
+    overflow: visible;
+    background: var(--parchment);
+    border-bottom: 0.5px solid var(--mist);
+  }
+
+  .sectionTabsInner {
+    display: none;
+  }
+
+  .mobileSectionSelectWrap {
+    display: block;
+    padding-bottom: 0.9rem;
+  }
+
+  .content {
+    padding: 2rem 1rem 4rem;
+  }
+}

@@ -1,0 +1,380 @@
+.page {
+    background: var(--warm-white);
+    min-height: 100vh;
+  }
+  
+  /* ── Hero ── */
+  .hero {
+    background: var(--ink);
+    color: var(--parchment);
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 6rem;
+    text-align: center;
+  }
+  
+  .heroJp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-jp);
+    font-size: 16rem;
+    font-weight: 200;
+    color: rgba(255, 255, 255, 0.03);
+    letter-spacing: 0.2em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  
+  .heroInner {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  
+  .heading {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+  }
+  
+  .heading em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  
+  .subheading {
+    font-size: 0.84rem;
+    line-height: 2;
+    letter-spacing: 0.08em;
+    color: rgba(250, 243, 236, 0.72);
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+  
+  /* ── Shared text styles ── */
+  .sectionLabel {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  
+  .sectionHeading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.3rem);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  
+  .body {
+    font-size: 0.84rem;
+    line-height: 2;
+    letter-spacing: 0.05em;
+    color: var(--stone);
+    margin-bottom: 1.2rem;
+  }
+  
+  /* ── Intro ── */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+  
+  .introVisual {
+    position: relative;
+    overflow: hidden;
+    background: var(--mist);
+  }
+  
+  .introImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .introAccent {
+    position: absolute;
+    top: 3rem;
+    right: 0;
+    width: 4px;
+    height: 60%;
+    background: var(--red);
+  }
+  
+  .introText {
+    padding: 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--parchment);
+  }
+  
+  /* ── Values ── */
+  .values {
+    padding: 7rem 6rem;
+    background: var(--warm-white);
+  }
+  
+  .valuesHeader {
+    max-width: 760px;
+    margin-bottom: 3rem;
+  }
+  
+  .valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 0.5px solid var(--mist);
+    border-bottom: 0.5px solid var(--mist);
+  }
+  
+  .valueCard {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--mist);
+  }
+  
+  .valueCard:last-child {
+    border-right: none;
+  }
+  
+  .valueNum {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  
+  .valueTitle {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  
+  .valueText {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    color: var(--stone);
+  }
+  
+  /* ── Quote ── */
+  .quoteSection {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 7rem 2rem;
+    text-align: center;
+  }
+  
+  .quoteInner {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  
+  .quoteJp {
+    font-family: var(--font-jp);
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.2);
+    margin-bottom: 1.5rem;
+  }
+  
+  .quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    color: var(--parchment);
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  
+  /* ── Community ── */
+  .community {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  
+  .communityText {
+    padding: 6rem;
+    background: var(--warm-white);
+  }
+  
+  .communityStats {
+    background: var(--parchment);
+    padding: 6rem;
+    display: grid;
+    gap: 1.5rem;
+    align-content: center;
+    border-left: 0.5px solid var(--mist);
+  }
+  
+  .statCard {
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--mist);
+  }
+  
+  .statCard:last-child {
+    border-bottom: none;
+  }
+  
+  .statNum {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  
+  .statLabel {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  
+  /* ── CTA ── */
+  .ctaSection {
+    padding: 6rem 2rem 7rem;
+    text-align: center;
+    background: var(--warm-white);
+    border-top: 0.5px solid var(--mist);
+  }
+  
+  .ctaHeading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+  
+  .ctaActions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .primaryBtn,
+  .secondaryBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0.9rem 1.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+  }
+  
+  .primaryBtn {
+    background: var(--red);
+    color: var(--parchment);
+  }
+  
+  .primaryBtn:hover {
+    opacity: 0.92;
+  }
+  
+  .secondaryBtn {
+    border: 0.5px solid var(--mist);
+    color: var(--ink);
+  }
+  
+  .secondaryBtn:hover {
+    background: var(--mist);
+  }
+  
+  /* ── Responsive ── */
+  @media (max-width: 950px) {
+    .intro,
+    .community {
+      grid-template-columns: 1fr;
+    }
+  
+    .communityStats {
+      border-left: none;
+      border-top: 0.5px solid var(--mist);
+    }
+  
+    .valuesGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .valueCard {
+      border-right: none;
+      border-bottom: 0.5px solid var(--mist);
+    }
+  
+    .valueCard:last-child {
+      border-bottom: none;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .hero {
+      padding: 6rem 1.25rem 4.5rem;
+    }
+  
+    .heroJp {
+      font-size: 9rem;
+    }
+  
+    .heading {
+      font-size: 2.5rem;
+    }
+  
+    .introText,
+    .communityText,
+    .communityStats {
+      padding: 3rem 1.5rem;
+    }
+  
+    .values {
+      padding: 4rem 1.5rem;
+    }
+  
+    .quoteSection {
+      padding: 4.5rem 1.5rem;
+    }
+  
+    .ctaSection {
+      padding: 4rem 1.5rem 5rem;
+    }
+  
+    .ctaActions {
+      flex-direction: column;
+    }
+  
+    .primaryBtn,
+    .secondaryBtn {
+      width: 100%;
+    }
+  }
