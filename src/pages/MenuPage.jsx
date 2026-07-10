@@ -17,6 +17,7 @@ export default function MenuPage() {
   const contentRef = useRef(null);
 
   const [meal, setMeal] = useState(getDefaultMeal);
+  const [lightboxItem, setLightboxItem] = useState(null);
 
   const getFirstCat = (mealId) =>
     CATEGORIES.find((cat) => cat.meal === mealId)?.id ?? "";
@@ -66,10 +67,6 @@ export default function MenuPage() {
   const visibleItems = mealItems.filter((item) => item.categoryId === section);
 
   const sectionGroups = {
-    salads: [
-      { key: "small-salads", title: "Small Salads" },
-      { key: "salads", title: "Salads" },
-    ],
     noodles: [
       { key: "ramen-noodles", title: "Noodles & Ramen" },
       { key: "add-ons", title: "Add-Ons" },
@@ -194,7 +191,11 @@ export default function MenuPage() {
                   <h2 className={styles.sectionGroupTitle}>{group.title}</h2>
                   <div className={styles.list}>
                     {group.items.map((item) => (
-                      <MenuItem key={item.id} {...item} />
+                      <MenuItem
+                        key={item.id}
+                        {...item}
+                        onImageClick={() => setLightboxItem(item)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -204,7 +205,11 @@ export default function MenuPage() {
         ) : (
           <div className={styles.list}>
             {visibleItems.map((item) => (
-              <MenuItem key={item.id} {...item} />
+              <MenuItem
+                key={item.id}
+                {...item}
+                onImageClick={() => setLightboxItem(item)}
+              />
             ))}
           </div>
         )}
@@ -220,6 +225,42 @@ export default function MenuPage() {
           </p>
         </div>
       </div>
+
+      {lightboxItem && (
+        <div
+          className={styles.lightboxOverlay}
+          role="button"
+          tabIndex={0}
+          onClick={() => setLightboxItem(null)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" || e.key === "Enter") setLightboxItem(null);
+          }}
+        >
+          <div className={styles.lightboxCard}>
+            <img
+              src={lightboxItem.image}
+              alt={lightboxItem.name}
+              className={styles.lightboxImg}
+            />
+            <div className={styles.lightboxCaption}>
+              <span className={styles.lightboxName}>{lightboxItem.name}</span>
+              <span className={styles.lightboxPrice}>
+                {lightboxItem.price
+                  ? `$${lightboxItem.price.toFixed(2)}`
+                  : ""}
+              </span>
+            </div>
+            <button
+              type="button"
+              className={styles.lightboxClose}
+              onClick={() => setLightboxItem(null)}
+              aria-label="Close"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -232,10 +273,28 @@ function MenuItem({
   options = [],
   tags = [],
   featured = false,
+  image,
+  onImageClick,
 }) {
   return (
     <div className={styles.item}>
       <div className={styles.itemRow}>
+        {image && (
+          <button
+            type="button"
+            className={styles.itemThumbBtn}
+            onClick={onImageClick}
+            aria-label={`View photo of ${name}`}
+          >
+            <img
+              src={image}
+              alt={name}
+              className={styles.itemThumb}
+              loading="lazy"
+            />
+          </button>
+        )}
+
         <span className={styles.itemName}>
           {name}
           {featured && (
